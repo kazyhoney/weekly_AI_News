@@ -42,8 +42,7 @@ const IGNORE_SOURCES = [
   "スポーツナビ", "mdn.co.jp", "AFPBB News", "آي-فون إسلام"
 ];
 
-// 制限をかけない重要キーワード
-const PRIORITY_QUERIES = ["ChatGPT", "Gemini", "NotebookLM"];
+// ※ 全キーワードに上位3件制限を適用
 
 // 検索クエリとカテゴリのマッピング
 const SEARCH_QUERIES = [
@@ -215,10 +214,8 @@ function fetchAndAppendNews() {
         isGoogleNews: true, category: item.category, query: item.query
       }));
 
-      // 優先クエリ以外は上位3件に制限
-      if (!PRIORITY_QUERIES.includes(item.query)) {
-        newsItems = newsItems.slice(0, 3);
-      }
+      // 上位3件に制限
+      newsItems = newsItems.slice(0, 3);
 
       newsItems.forEach(entry => {
         let title = entry.title;
@@ -927,10 +924,8 @@ function fetchNewsByPeriod(periodParam) {
         isGoogleNews: true, category: item.category, query: item.query
       }));
 
-      // 上位3件に制限（優先クエリ除く）
-      if (!PRIORITY_QUERIES.includes(item.query)) {
-        newsItems = newsItems.slice(0, 3);
-      }
+      // 上位3件に制限
+      newsItems = newsItems.slice(0, 3);
 
       newsItems.forEach(entry => {
         let title = entry.title;
@@ -1122,10 +1117,8 @@ function fetchNewsByDate(dateString) {
         isGoogleNews: true, category: item.category, query: item.query
       }));
 
-      // 優先クエリ以外は上位3件に制限
-      if (!PRIORITY_QUERIES.includes(item.query)) {
-        newsItems = newsItems.slice(0, 3);
-      }
+      // 上位3件に制限
+      newsItems = newsItems.slice(0, 3);
 
       newsItems.forEach(entry => {
         let title = entry.title;
